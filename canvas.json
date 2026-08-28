@@ -1,0 +1,9 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1080, "h": 2400, "title": "hallieparker.com — one-page site", "expand": "fill" }
+  ],
+  "annotations": [
+    { "id": "note-main", "x": 0, "y": -140, "w": 420, "text": "Single scrolling page, anchor nav (About / Offerings / FAQ / Contact) — modeled more closely on the Showit Arizona template's actual flow: centered hero + wide photo, centered 'Meet Hallie' portrait section, two-card Offerings, 3-card testimonials, FAQ accordion, centered consult block, multi-column footer. Full Color logomark used everywhere." }
+  ],
+  "launch": { "view": "canvas" }
+}
