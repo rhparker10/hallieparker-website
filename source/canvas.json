@@ -1,0 +1,11 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 1080, "h": 2400, "title": "hallieparker.com — full site (not live yet)", "expand": "fill" },
+    { "file": "ComingSoon.dc.html", "x": 1200, "y": 0, "w": 680, "h": 780, "title": "hallieparker.com — coming soon (going live now)", "expand": "fill" }
+  ],
+  "annotations": [
+    { "id": "note-main", "x": 0, "y": -140, "w": 420, "text": "Single scrolling page, anchor nav (About / Offerings / FAQ / Contact) — modeled more closely on the Showit Arizona template's actual flow: centered hero + wide photo, centered 'Meet Hallie' portrait section, two-card Offerings, 3-card testimonials, FAQ accordion, centered consult block, multi-column footer. Full Color logomark used everywhere. Rochelle isn't ready to launch this yet — kept here for reference and to resume from later." },
+    { "id": "note-coming-soon", "x": 1200, "y": -140, "w": 420, "text": "Simple whimsical-minimalist holding page: Full Color logomark + wordmark, checker stripe, a short 'almost here' message, and a contact placeholder. This is what's being deployed to hallieparker.com now, in place of the full site above." }
+  ],
+  "launch": { "view": "canvas" }
+}
