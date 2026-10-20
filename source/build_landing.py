@@ -15,7 +15,6 @@ HTML = '''<!doctype html>
 <head>
   <meta charset="utf-8">
   <title>Hallie Parker, EMDR Therapy | Coming Soon</title>
-  <meta name="description" content="Hallie Parker, licensed EMDR therapist in San Diego, California. New website coming soon.">
   <script src="./support.js"></script>
 </head>
 <body>
