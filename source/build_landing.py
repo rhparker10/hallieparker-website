@@ -62,7 +62,6 @@ HTML = '''<!doctype html>
   ''' + line_border_svg(WINE, PEACH, height=12) + '''
 
   <div style="margin-top:36px;">
-    <div class="eyebrow" style="margin-bottom:18px;">EMDR Therapy &middot; San Diego, CA</div>
     <h1 style="font-size:38px; line-height:1.28; margin-bottom:40px; color:''' + WINE + ''';">Coming Soon</h1>
   </div>
 
