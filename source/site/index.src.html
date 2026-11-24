@@ -1,0 +1,644 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallie Parker, LCSW | EMDR Therapy in California</title>
+  <meta name="description" content="Licensed EMDR therapist based in California, specializing in trauma therapy for LGBTQ+ clients, artists, and neurodivergent adults.">
+  <link rel="icon" type="image/png" href="assets/img01.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f3ecdd; color: #000000; }
+    h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; margin: 0; letter-spacing: -0.03em; line-height: 1; color: #000000; }
+    p, span, a, li, button, label, input { font-family: 'Mulish', sans-serif; }
+    a { color: #000000; text-decoration: none; }
+    /* Confirmed via live computed-style inspection of the real template at
+       a 1280px canvas: every section's content inset is 40px per side
+       (logo x=42, hero heading x=40, tan/dark block edges x=40/1240, hero
+       photo right edge x=1240) -- NOT 80px as an earlier pass assumed. */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+    /* Full-bleed section breakout: lets a big background-color/image block
+       (About Me, the EMDR photo-quote hero, FAQ, org-recognition, the
+       contact form, etc.) stretch edge-to-edge to the browser window even
+       though it's nested inside a max-width .container, per Rochelle's
+       "every section that looks like it's in a rounded box, I want it to
+       extend all the way to the edges of the page so they look like
+       separate sections." Standard negative-margin breakout trick -- works
+       regardless of how many plain (unpadded, unpositioned) wrapper divs
+       sit between this element and its centered .container ancestor, since
+       the containing block's own centering is what the 50%/50vw math
+       resolves against. Border-radius is forced off since a truly
+       edge-to-edge section has no visible corners to round. Relies on the
+       page's outer wrapper (`overflow:hidden`) to swallow the sub-pixel
+       100vw/scrollbar rounding some browsers introduce. */
+    .full-bleed { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0 !important; }
+
+    /* Shared class for the "I'm Hallie" / "(they/them)" heading pair --
+       previously each was sized only via its own inline style, which
+       worked on desktop (both hardcoded to 40px) but drifted apart on
+       mobile: the global mobile h2 font-size override further down only
+       ever matched the h2 ("I'm Hallie"), never the h3 ("(they/them)"),
+       so the two fell out of sync at narrow widths. Driving both off
+       this one class instead keeps them locked together at every
+       breakpoint, per Rochelle's "make I'm Hallie the same size as
+       (they/them) -- sometimes they're different sizes if the page
+       resizes." */
+    .bio-name-heading { font-size: 40px; }
+    @media (max-width: 860px) {
+      .bio-name-heading { font-size: 26px !important; }
+    }
+
+    /* Small, non-uppercase serif sub-heading ("What I Offer", "My Approach")
+       -- distinct from .eyebrow below. Real value: 20px / line-height 1.2 /
+       letter-spacing -3%. */
+    .kicker { font-family: 'Fraunces', serif; font-weight: 400; font-size: 20px; line-height: 1.2; letter-spacing: -0.03em; color: #000000; margin: 0; }
+
+    /* Uppercase, tracked, semibold label -- real value used ONLY for
+       "Option One/Two" style card eyebrows: 14px / letter-spacing 1.4px /
+       full opacity (not dimmed). */
+    .eyebrow { font-family: 'Mulish', sans-serif; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; font-size: 14px; line-height: 1.2; color: #000000; opacity: 1; }
+
+    /* Buttons: real Arizona button text is Proxima Nova REGULAR (weight 400,
+       not semibold), 14px, in a fixed-height (42px) pill -- width is
+       whatever the padding + text produce, never a fixed px width. */
+    .btn-solid { display: inline-flex; align-items: center; justify-content:center; gap: 8px; height: 42px; background: #4d050c; color: #f3ecdd; font-family: 'Mulish', sans-serif; font-weight: 400; font-size: 14px; padding: 0 34px; border-radius: 999px; border: none; cursor: pointer; white-space: nowrap; }
+    .btn-solid:hover { opacity: 0.88; }
+    /* Rest fill changed from AZ_BEIGE (tan) to AZ_BABY_BLUE_DARK per
+       Rochelle's "change these bubbles the schedule and learn more to
+       the blue color on the website". Hover/active fill changed to
+       AZ_WINE_LIGHT (the lighter red/wine tone) with AZ_CREAM (off-white)
+       lettering, per her "for the hover over the schedule and learn more
+       buttons could you actually have it change to the lighter red color
+       with an off white lettering" -- supersedes the earlier
+       AZ_YELLOW_CREAM hover fill. */
+    .btn-outline { display: inline-flex; align-items: center; justify-content:center; gap: 8px; height: 42px; background: #92c1d1; color: #000000; font-family: 'Mulish', sans-serif; font-weight: 400; font-size: 14px; padding: 0 34px; border-radius: 999px; border: 1px solid #4d050c; cursor: pointer; white-space: nowrap; }
+    .btn-outline:hover, .btn-outline:active { background: #5f0208; color: #f3ecdd; }
+    .btn-sm { height: 37px; padding: 0 24px; font-size: 14px; }
+    /* Nav link pills + the "Book a Consult" CTA: Baby Blue Darker fill
+       with dark text at rest, hover/active swapping to Wine Lighter with
+       cream text, per Rochelle's "reverse the order of these header
+       pills so that the resting option is the blue with black font and
+       the highlighted/clicked on/hovered option is the red with the off
+       white font" (previously the other way around). Declared after
+       .btn-solid so it wins on the CTA button, which also carries that
+       class. */
+    .nav-pill { background: #92c1d1; color: #000000; }
+    .nav-pill:hover, .nav-pill:active { background: #5f0208; color: #f3ecdd; }
+
+    /* Offering cards: real values are a CREAM (not beige) fill, ~1px dark
+       border, 15px radius, center-aligned content. */
+    .card-outline { background: #f3ecdd; border: 2px solid #4d050c; border-radius: 15px; padding: 64px 40px; text-align: center; }
+
+    /* Footer column headers ("Work With Me" / "Learn" / "More") are PLAIN
+       CASE semibold 16px -- not the uppercase eyebrow treatment used
+       elsewhere. Links below them are regular-weight 16px. */
+    .footer-heading { font-family: 'Mulish', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.7; color: #000000; opacity: 1; margin: 0; }
+    .footer-link { font-family: 'Mulish', sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5; color: #000000; opacity: 1; }
+
+    /* Confirmed via live inspection: real script-accent text (the "a
+       little message from me" caption, testimonial name attribution) is
+       16px, not 20px. */
+    .script-label { font-family: 'Caveat', cursive; font-size: 16px; color: #000000; text-align: center; }
+
+    /* FAQ accordion (native <details>/<summary>) -- hide the default
+       disclosure marker and rotate the '+' badge into an '×' when open. */
+    summary.faq-summary::-webkit-details-marker { display: none; }
+    summary.faq-summary { outline: none; }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-plus { transition: transform 0.15s ease; }
+    /* Wordmark grown to 46px ("even more large... directly in between the
+       logo and the first button") and moved into its own centered flex
+       zone between the mark and nav-links -- between roughly 860px (where
+       the mobile layout below already hides it) and ~1260px there isn't
+       enough room for mark + wordmark + nav-links + button in one row --
+       measured directly via Playwright (overlapping the first nav pill
+       through 1200px, clean by 1250px). Hide just the wordmark here too,
+       without touching the 860px breakpoint's other mobile-layout rules.
+       (Raised from an earlier 1040px cutoff when the wordmark was smaller
+       and sat right next to the mark instead of centered in its own zone.) */
+    @media (max-width: 1280px) {
+      .nav-logo-wordmark { display: none !important; }
+    }
+    @media (max-width: 860px) {
+      .container { padding: 0 24px; }
+      .nav-links { display: none !important; }
+      .two-col { flex-direction: column !important; }
+      .three-col { flex-direction: column !important; }
+      .four-col { flex-direction: column !important; }
+      /* plain_box()'s "What is different about EMDR?" grid -- collapse
+         the fixed 4-column grid to a single column on mobile. */
+      .boxes-grid { grid-template-columns: 1fr !important; }
+      h1 { font-size: 34px !important; line-height: 1.15 !important; }
+      h2 { font-size: 26px !important; }
+      .teaser-wrap { padding: 40px 24px !important; }
+      .teaser-photo { position: static !important; width: 100% !important; max-width: 420px !important; margin: 0 0 24px !important; }
+      .testimonial-arrow { display: none !important; }
+      /* Stacked-column testimonial: flex-basis:27% has no meaningful
+         height to resolve against once .two-col becomes a column, which
+         was collapsing this box to 0px tall on mobile. Force it back to
+         a sane full-width, fixed-aspect box in the stacked layout. */
+      .testimonial-photo-box { flex-basis: auto !important; width: 100% !important; min-width: 0 !important; }
+      /* photo_fit_section's photo box (Payment & Insurance) sizes itself
+         by stretching to match the text column's height via an
+         absolutely-positioned <img> -- that <img> has no in-flow content
+         to size against once .two-col stacks to a column on mobile,
+         which collapsed the photo to 0px tall. Give it an explicit
+         height in the stacked layout instead. */
+      .fit-photo-box { flex: 0 0 260px !important; height: 260px !important; }
+      /* About Me's text column uses flex-basis:360px to set its desktop
+         WIDTH in the row layout; once .two-col forces the row to stack
+         into a column on mobile, that same flex-basis is read as a
+         minimum HEIGHT instead, leaving a large empty gap above the
+         video below it. Reset it back to auto in the stacked layout. */
+      .about-text-col { flex: 1 1 auto !important; }
+      /* Redundant with the 1280px rule above (the wordmark is already
+         hidden well before this breakpoint) -- kept as a belt-and-braces
+         fallback for this mobile block, and keeps just the compact "HP"
+         starburst mark showing (see az_nav()). */
+      .nav-logo-wordmark { display: none !important; }
+      /* One-page build: the dark "About Me" block is a text+video flex
+         row on desktop (100px/114px padding); on mobile it collapses to
+         a stacked column via .two-col, so the wide side padding is no
+         longer needed -- without this override it left large empty
+         margins on narrow screens. */
+      .about-hero-dark { padding: 48px 24px !important; }
+    }
+    
+  </style>
+</head>
+<body>
+<div style="width:100%; background:#f3ecdd; overflow:hidden;">
+
+  <div style="width:100%; padding:28px 0;">
+      <div class="container" style="display:flex; align-items:center; max-width:1600px;">
+        <a href="#top" style="flex:0 0 auto; display:flex; align-items:center; line-height:0;">
+          <img src="assets/img02.png" alt="Hallie Parker (HP)" class="nav-logo-mark" style="height:92px; width:auto; display:block;">
+        </a>
+        <a href="#top" style="flex:1 1 auto; display:flex; align-items:center; justify-content:flex-start; margin-left:14px; min-width:0; line-height:0;">
+          <img src="assets/img03.png" alt="Hallie Parker" class="nav-logo-wordmark" style="height:37px; width:auto; display:block;">
+        </a>
+        <div class="nav-links" style="flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:12px; min-width:0;"><a href="#about" class="nav-pill" style="display:inline-flex; align-items:center; padding:8px 18px; border-radius:999px; font-size:15.5px; font-weight:400;">About</a><a href="#offerings" class="nav-pill" style="display:inline-flex; align-items:center; padding:8px 18px; border-radius:999px; font-size:15.5px; font-weight:400;">Offerings</a><a href="#faq" class="nav-pill" style="display:inline-flex; align-items:center; padding:8px 18px; border-radius:999px; font-size:15.5px; font-weight:400;">FAQ</a><a href="#contact" class="nav-pill" style="display:inline-flex; align-items:center; padding:8px 18px; border-radius:999px; font-size:15.5px; font-weight:400;">Contact</a></div>
+        <a href="https://calendly.com/therapisthallie/consult" class="btn-solid btn-sm nav-pill" style="flex:0 0 auto;">Book a Consult</a>
+      </div>
+    </div>
+
+  <!-- 1. HERO -- rewritten to lead with EMDR, not "about me". -->
+  <div id="top" class="container two-col" style="display:flex; align-items:center; gap:56px; padding-top:20px;">
+    <div style="flex:1; min-width:0;">
+      <h1 style="font-size:50px;">Healing that helps your body believe what your mind already knows.</h1>
+      <p style="font-size:17px; line-height:1.2; margin-top:22px; max-width:480px;">
+        EMDR (Eye Movement Desensitization and Reprocessing) is a structured, evidence-based therapy that helps your nervous system finally catch up with what your mind already knows: that the danger has passed and you are now safe. I&rsquo;m Hallie Parker (they/them), a licensed psychotherapist and EMDR-trained practitioner, offering identity-affirming therapy for <strong>LGBTQ+ people, artists &amp; creatives, and neurodivergent adults</strong> via telehealth throughout California.
+      </p>
+    </div>
+    <div style="flex:0 0 auto; width:min(260px, 32%);">
+      <div style="position:relative; width:100%; padding-top:100%; border-radius:50%; overflow:hidden;">
+        <img src="assets/img04.jpg" alt="Hallie Parker" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero is a plain white-background section, so it keeps its own
+       normal breathing room before the colored About Me band starts,
+       per Rochelle's "the white space in all of the white sections
+       needs to be there above and below the section as a normal
+       spacer" -- only spacers between two colored full-bleed bands
+       were removed. -->
+  <div style="height:56px;"></div>
+
+  <!-- 4. "I'M HALLIE PARKER" BIO -- full four-paragraph version. The photo
+       placeholder here (the SECOND photo_placeholder() on the page) was
+       replaced with the session-info card Rochelle pasted (Sessions /
+       Based In / Office Hours), with the "& Florida" part of the Sessions
+       line dropped per her request, plus the "Save/View my contact card"
+       button -- which links to the phone field in the inquiry form below
+       (#phone-field) rather than a fabricated phone number/vCard. This
+       section's wrapping flex container (info-card + bio text side by
+       side in one row, with a gap between for breathing room) was
+       missing entirely -- the two child divs below had flex/sticky
+       styles with nothing to apply them against, so they were silently
+       stacking on top of each other instead of sitting in a row. Added
+       the container/two-col wrapper below per Rochelle's request to put
+       them "next to each other on the page in one row." -->
+  <div class="full-bleed" style="background:url(assets/img05.png); background-size:cover; background-position:center; padding:64px 0;">
+  <div id="about" class="container">
+    <h2 style="font-size:50px; margin:0 0 40px; color:#f3ecdd;">About Me</h2>
+  </div>
+  <div id="bio" class="container two-col" style="display:flex; gap:48px; align-items:stretch;">
+    <div class="teaser-photo" style="flex:0 0 auto; width:min(400px, 44%); position:sticky; top:40px; display:flex; flex-direction:column; gap:10px;">
+      <div style="width:100%; background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:10px 22px; box-sizing:border-box; display:flex; flex-direction:column; gap:8px;">
+        <h3 style="font-family:'Fraunces', serif; font-weight:700; font-size:24px; color:#000000; margin:0; line-height:1.1;">Sessions</h3>
+        <div style="display:flex; align-items:flex-start; gap:14px;">
+      <div style="flex:0 0 auto; width:42px; height:42px; border-radius:12px; background:#92c1d1; display:flex; align-items:center; justify-content:center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4d050c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000; opacity:0.7;">Location</div>
+        <div style="font-size:15px; margin-top:3px; color:#000000;">Telehealth &middot; California Statewide</div>
+      </div>
+    </div>
+        <div style="display:flex; align-items:flex-start; gap:14px;">
+      <div style="flex:0 0 auto; width:42px; height:42px; border-radius:12px; background:#92c1d1; display:flex; align-items:center; justify-content:center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4d050c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000; opacity:0.7;">Based In</div>
+        <div style="font-size:15px; margin-top:3px; color:#000000;">San Diego, CA</div>
+      </div>
+    </div>
+        <div style="display:flex; align-items:flex-start; gap:14px;">
+      <div style="flex:0 0 auto; width:42px; height:42px; border-radius:12px; background:#92c1d1; display:flex; align-items:center; justify-content:center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4d050c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </div>
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#000000; opacity:0.7;">Office Hours</div>
+        <div style="font-size:15px; margin-top:3px; color:#000000;">Mon&ndash;Fri: 10am &ndash; 7pm</div>
+      </div>
+    </div>
+      </div>
+      <div style="width:100%; background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:10px 22px; box-sizing:border-box; flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <h3 style="font-family:'Fraunces', serif; font-weight:700; font-size:24px; color:#000000; margin:0; line-height:1.1;">Specialties</h3>
+      <p style="font-family:'Mulish', sans-serif; font-size:14px; color:#000000; opacity:0.7; margin-top:4px;">Where I most often support clients</p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;">
+        <div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#92c1d1;  font-family:'Mulish', sans-serif; font-weight:600; font-size:15px; color:#000000; white-space:nowrap;">LGBTQ+</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#92c1d1;  font-family:'Mulish', sans-serif; font-weight:600; font-size:15px; color:#000000; white-space:nowrap;">Neurodivergence</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#92c1d1;  font-family:'Mulish', sans-serif; font-weight:600; font-size:15px; color:#000000; white-space:nowrap;">Artists + Creatives</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Anxiety</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Depression</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Life Transitions</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Spirituality</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Trauma</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">C-PTSD</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Chronic Illness</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Stress</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Grief</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Burnout</div><div style="display:inline-flex; align-items:center; padding:6px 16px; border-radius:999px; background:#f3ecdd; border:1.5px solid #000000; font-family:'Mulish', sans-serif; font-weight:400; font-size:15px; color:#000000; white-space:nowrap;">Therapists</div>
+      </div>
+    </div>
+    </div>
+    <div class="bio-text-panel" style="background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:9px 40px; flex:1; min-width:0; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center;">
+      <div style="display:flex; align-items:baseline; gap:10px;">
+        <h2 class="bio-name-heading">I&rsquo;m Hallie</h2>
+        <h3 class="bio-name-heading" style="line-height:1.2;">(they/them)</h3>
+      </div>
+      <p style="font-size:16.5px; line-height:1.08; margin-top:16px;">
+        I&rsquo;m trained in EMDR, and it&rsquo;s become one of the tools I believe in most, because I&rsquo;ve watched it help people get unstuck in ways that talking alone sometimes can&rsquo;t. So much of what we carry isn&rsquo;t actually about understanding our story better. We often understand it perfectly well. It&rsquo;s about the fact that the body and nervous system never got the memo that the danger is over.
+      </p>
+      <p style="font-size:16.5px; line-height:1.08; margin-top:4px;">
+        I like to think of the therapy room as a place where you can stop performing wellness and just be honest about where you actually are. My style is warm, but I won&rsquo;t just nod along. If I notice a pattern or a contradiction, I&rsquo;ll name it, because I think real care sometimes looks like telling the truth gently.
+      </p>
+      <p style="font-size:16.5px; line-height:1.08; margin-top:4px;">
+        I ask a lot of questions because I&rsquo;m genuinely curious about how you make sense of your own life. I don&rsquo;t believe in a one-size-fits-all approach to healing, so our work together will look different depending on what you need.
+      </p>
+      <p style="font-size:16.5px; line-height:1.08; margin-top:4px;">
+        Alongside EMDR, I draw from psychodynamic, CBT, DBT, relational, transpersonal, attachment-focused, and art therapy approaches. Some sessions call for structure and skills, others call for slowing down and just being with what&rsquo;s there.
+      </p>
+      <p style="font-size:16.5px; line-height:1.08; margin-top:4px;">
+        I also believe you&rsquo;re the expert on your own life and I&rsquo;m here to help you understand your own patterns well enough to make different choices if you want to.
+      </p>
+    </div>
+  </div>
+  </div>
+
+  <!-- My Approach is a plain white-background section sandwiched between
+       two colored full-bleed bands (the striped Bio band above, the
+       photo hero below) -- restored its normal top/bottom spacer per
+       Rochelle's request (see note above the Hero's spacer). -->
+  <div style="height:72px;"></div>
+
+  <!-- 5. MY APPROACH -- boxed. The "I've seen EMDR move people through
+       things that felt permanently stuck." heading was deleted per
+       Rochelle's request, and "My Approach" itself promoted from the
+       small serif .kicker treatment up to that heading's own size/font
+       (38px, h2) so the section still opens with a heading instead of a
+       kicker with nothing after it. -->
+  <div class="container">
+    <div style="max-width:700px;">
+      <h2 style="font-size:38px;">My Approach</h2>
+    </div>
+    <div style="display:flex; gap:20px; flex-wrap:nowrap; margin-top:48px; text-align:left;" class="three-col">
+      <div class="card-outline" style="flex:1 1 0; min-width:0; text-align:left; padding:28px 22px; display:flex; flex-direction:column; justify-content:flex-start;">
+      <h3 style="font-size:19px; line-height:1.2;">Licensed &amp; EMDR-Trained</h3>
+      <p style="font-size:13.5px; line-height:1.25; margin-top:12px; opacity:0.85;">Licensed psychotherapist and EMDR-trained practitioner, offering telehealth therapy throughout California.</p>
+    </div>
+      <div class="card-outline" style="flex:1 1 0; min-width:0; text-align:left; padding:28px 22px; display:flex; flex-direction:column; justify-content:flex-start;">
+      <h3 style="font-size:19px; line-height:1.2;">Identity-Affirming</h3>
+      <p style="font-size:13.5px; line-height:1.25; margin-top:12px; opacity:0.85;">I understand that living as LGBTQ+, an artist or creative, or neurodivergent in a world that wasn&rsquo;t built with you in mind often means adapting, masking, or over-explaining yourself just to get by, and that can lead to burnout, chronic stress, and feelings of rejection, loneliness, or being misunderstood.</p>
+    </div>
+      <div class="card-outline" style="flex:1 1 0; min-width:0; text-align:left; padding:28px 22px; display:flex; flex-direction:column; justify-content:flex-start;">
+      <h3 style="font-size:19px; line-height:1.2;">Direct, With Warmth</h3>
+      <p style="font-size:13.5px; line-height:1.25; margin-top:12px; opacity:0.85;">My style is direct, but gentle: I&rsquo;ll name what needs to be named, always with care rather than judgment. I also bring humor into our work when it fits, and I trust my intuition to guide us toward what matters most.</p>
+    </div>
+      <div class="card-outline" style="flex:1 1 0; min-width:0; text-align:left; padding:28px 22px; display:flex; flex-direction:column; justify-content:flex-start;">
+      <h3 style="font-size:19px; line-height:1.2;">You&rsquo;re the Expert</h3>
+      <p style="font-size:13.5px; line-height:1.25; margin-top:12px; opacity:0.85;">You know your life better than I ever will; I know patterns, nervous systems, and what tends to help you feel better. That combination is the work: I&rsquo;ll bring clinical expertise, you bring honesty about what&rsquo;s actually going on, and together we build insight, reduce symptom intensity, and grow your well being.</p>
+    </div>
+      <div class="card-outline" style="flex:1 1 0; min-width:0; text-align:left; padding:28px 22px; display:flex; flex-direction:column; justify-content:flex-start;">
+      <h3 style="font-size:19px; line-height:1.2;">Evidence-Based</h3>
+      <p style="font-size:13.5px; line-height:1.25; margin-top:12px; opacity:0.85;">EMDR follows a structured, well-researched protocol with decades of clinical evidence, and is recognized by major health and mental health organizations.</p>
+    </div>
+    </div>
+  </div>
+
+  <!-- Bottom spacer for the white My Approach section, before the colored
+       photo-hero band starts. -->
+  <div style="height:72px;"></div>
+
+  <!-- 6. FULL-BLEED PHOTO HERO -- was "Two ways to get started, one goal:
+       helping you get unstuck," reused unchanged. Rochelle: "the two ways
+       to get started isn't useful info," and asked to use this same
+       photo/format to talk more about EMDR instead, with its button
+       removed (one of the 3 "book a consultation" buttons she asked cut). -->
+  <div id="offerings-detail" class="container">
+    <div class="full-bleed" style="position:relative; border-radius:15px; overflow:hidden;">
+      <img src="assets/img06.jpg" alt="Hallie Parker with a client" style="display:block; width:100%; height:clamp(340px, 46vw, 560px); object-fit:cover;">
+      <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(77,5,12,0.35), rgba(77,5,12,0.55));"></div>
+      <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px;">
+        
+        <h2 style="font-size:46px; line-height:1.05; margin-top:14px; max-width:680px; color:#f3ecdd;">I&rsquo;ve watched EMDR move people through what felt permanently stuck: old shame, old fear, old versions of themselves, turning a raw, present-tense charge into something that finally feels over.</h2>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- Offering cards is a plain white-background section between two
+       colored full-bleed bands -- restored its top/bottom spacer. -->
+  <div style="height:72px;"></div>
+
+  <!-- OFFERING CARDS -- deleted per an earlier request, then restored per
+       Rochelle's follow-up ("my website is missing offerings, so i want
+       this in there"). Same two cards as before: no "Option One"/"Option
+       Two" eyebrow labels, no kicker/heading above them (both removed per
+       an earlier request and not brought back). -->
+  <div id="offerings" class="container">
+    <div style="display:flex; gap:28px; text-align:left;" class="two-col">
+      <div class="card-outline" style="flex:1; position:relative;">
+      
+      <h3 style="font-size:32px; line-height:1; margin-top:20px;">Free Consultation</h3>
+      <p style="font-size:17px; line-height:1.2; margin-top:16px; opacity:0.85;">A low-pressure, 15-minute call to ask questions and get a feel for working together before booking a first session.</p>
+      <a href="https://calendly.com/therapisthallie/consult" class="btn-outline" style="margin-top:24px;">Schedule</a>
+      <img src="assets/img07.png" alt="" style="position:absolute; bottom:0; left:87%; transform:translateX(-50%); width:92px; height:auto; pointer-events:none;">
+    </div>
+      <div class="card-outline" style="flex:1;">
+      
+      <h3 style="font-size:32px; line-height:1; margin-top:20px;">EMDR Therapy</h3>
+      <p style="font-size:17px; line-height:1.2; margin-top:16px; opacity:0.85;">A structured, evidence-based approach to reprocessing distressing memories and experiences, so they carry less charge and stop feeling as raw or ever-present.</p>
+      <a href="#what-is-emdr" class="btn-outline" style="margin-top:24px;">Learn more</a>
+      
+    </div>
+    </div>
+  </div>
+
+  <div style="height:72px;"></div>
+
+  <!-- 8. "WHAT WORKING TOGETHER ACTUALLY LOOKS LIKE" bubble section, with
+       the FAQ accordion folded directly into it per Rochelle's follow-up
+       request ("keep the little about the work, what working together
+       actually looks like, and the blurb and put the FAQs right under
+       that in that section"). The old separate FAQ header + accordion
+       section that used to follow this one has been removed entirely,
+       and this section now carries the #faq anchor. The "See FAQs"
+       button that used to link out to that section was dropped since the
+       FAQs are right here now. -->
+  <div id="faq" class="container">
+    <div style="background:url(assets/img08.png) center/auto repeat; border-radius:24px; padding:56px; display:flex; gap:40px; align-items:center;" class="two-col full-bleed">
+      <div style="flex:1; min-width:280px;">
+      
+      
+      
+      
+      <div style="display:inline-flex; align-items:center; justify-content:center; padding:16px 32px; background:#f3ecdd; border-radius:999px;">
+      <h2 style="font-size:34px; line-height:1.05; margin:0;">Frequently Asked Questions</h2>
+    </div><div style="margin-top:32px; background:#f3ecdd; border-radius:20px; padding:8px 28px;"><div style="padding:12px 0;  text-align:left;">
+      <h3 style="font-size:18px;">Do you accept insurance?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">I&rsquo;m an out-of-network, private-pay provider. Sessions are $175 for a standard 50-minute session. I currently have a couple of sliding scale spots available for clients who need them, so feel free to ask if cost is a barrier. I&rsquo;m also happy to provide a superbill you can submit to your insurance company for potential out-of-network reimbursement.</p>
+    </div><div style="padding:12px 0;  text-align:left;">
+      <h3 style="font-size:18px;">What happens in a first session?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">Our first session is a chance to slow down and get oriented. We&rsquo;ll talk through what&rsquo;s bringing you in, your history, and what you&rsquo;re hoping therapy can do for you. I&rsquo;ll explain how EMDR works in more detail and answer any questions. By the end, we&rsquo;ll have a shared sense of direction and a plan for what the next few sessions might look like.</p>
+    </div><div style="padding:12px 0;  text-align:left;">
+      <h3 style="font-size:18px;">How do I know if we&rsquo;re a good fit?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">The free 15-minute consultation is built for exactly this: a low-pressure way to ask questions before committing to anything.</p>
+    </div></div>
+    </div>
+      <div style="flex:1; min-width:260px; position:relative; padding:24px 24px 0 0;">
+      <div style="position:relative; width:82%; margin-left:auto; margin-top:40px; border-radius:20px; overflow:hidden; box-shadow:0 20px 40px rgba(77,5,12,0.18);">
+        <img src="assets/img09.jpg" alt="People connecting warmly" style="display:block; width:100%; height:auto; object-fit:cover;">
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+  <!-- "What is EMDR?" -- moved here, directly after the FAQ section, per
+       Rochelle's request "move this section to after FAQs" (previously
+       sat right after the Offerings cards; see WHAT_IS_EMDR_HTML above
+       for the section's own content/history). -->
+  
+  <div id="what-is-emdr" class="container">
+    <div style="display:flex; gap:0; border-radius:15px; overflow:hidden; min-height:380px;" class="two-col full-bleed">
+      <div class="fit-photo-box" style="flex:1; min-width:280px; position:relative; overflow:hidden;">
+        <img src="assets/img10.jpg" alt="Person relaxing on a couch" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center center;">
+      </div>
+      <div style="flex:1; min-width:280px; background:#4d050c; padding:56px 48px; display:flex; flex-direction:column; justify-content:center;">
+        
+        <h2 style="font-size:30px; color:#f3ecdd; margin-top:12px;">What is EMDR?</h2>
+        <div style="display:flex; flex-direction:column; gap:26px; margin-top:32px; color:#f3ecdd;">
+          <div>
+        <p style="font-size:17px; line-height:1.6;">EMDR (Eye Movement Desensitization and Reprocessing), as with most therapy approaches, focuses on the individual&rsquo;s present concerns. The EMDR approach believes past emotionally-charged experiences are overtly influencing your thoughts about yourself. As an example, &ldquo;Do you ever feel worthless although you know you are a worthwhile person?&rdquo;</p>
+        <p style="font-size:17px; line-height:1.6; margin-top:16px;">EMDR processing helps you break through the emotional blocks that are keeping you from living an adaptive, emotionally healthy life.</p>
+        <p style="font-size:17px; line-height:1.6; margin-top:16px;">EMDR uses sets of rapid eye movements to help you update disturbing experiences, much like what occurs when we sleep. During sleep, we alternate between regular sleep and REM (rapid eye movement). This sleep pattern helps you process things that are troubling you.</p>
+        <p style="font-size:17px; line-height:1.6; margin-top:16px;">EMDR replicates this sleep pattern by alternating between sets of eye movements and brief reports about what you are noticing. This alternating process helps you update your memories to a healthier perspective.</p>
+      </div>
+        </div>
+        
+      </div>
+    </div>
+
+    <h3 style="font-size:24px; margin-top:48px;">What is different about EMDR?</h3>
+    <div style="margin-top:20px; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;" class="boxes-grid">
+      <div class="card-outline" style="width:100%; box-sizing:border-box; text-align:left; padding:24px 22px;">
+      <p style="font-size:15px; line-height:1.7; opacity:0.85; margin:0;">EMDR focuses on the brain&rsquo;s ability to constantly learn, taking past experiences, and updating them with present information.</p>
+    </div>
+      <div class="card-outline" style="width:100%; box-sizing:border-box; text-align:left; padding:24px 22px;">
+      <p style="font-size:15px; line-height:1.7; opacity:0.85; margin:0;">Adaptive learning is constantly updating memory network systems, as past emotionally-charged experiences often interfere with your updating process.</p>
+    </div>
+      <div class="card-outline" style="width:100%; box-sizing:border-box; text-align:left; padding:24px 22px;">
+      <p style="font-size:15px; line-height:1.7; opacity:0.85; margin:0;">EMDR breaks through that interference and helps let go of the past and update your experiences to a healthier present perspective.</p>
+    </div>
+      <div class="card-outline" style="width:100%; box-sizing:border-box; text-align:left; padding:24px 22px;">
+      <p style="font-size:15px; line-height:1.7; opacity:0.85; margin:0;">EMDR uses a set of procedures to organize your negative and positive feelings, emotions, and thoughts, and then uses bilateral stimulation, such as eye movements or alternating tapping, as the way to help you effectively work through those disturbing memories.</p>
+    </div>
+    </div>
+
+    <div class="full-bleed" style="background:#92c1d1; border-radius:20px; padding:32px 36px; margin-top:56px;">
+      <h3 style="font-size:26px;">What does an EMDR session look like?</h3>
+
+      <h3 style="font-size:17px; margin-top:20px;">Overall Treatment Planning</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:8px; opacity:0.85;">You have come to treatment expressing concerns. Your therapist will help you understand the dynamics of the presenting concerns and how to adaptively manage them. An overall treatment plan will be developed that will accomplish your goals. Within that treatment plan, EMDR, along with other therapy approaches, will be used to accomplish your treatment goals.</p>
+
+      <h3 style="font-size:17px; margin-top:20px;">The EMDR session:</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:8px; opacity:0.85;">You will be asked a set of questions to access and activate the negative experience and the desired adaptive resolution. Sets of rapid eye movement (or other forms of bilateral stimulation) will be applied. You will be encouraged to just &ldquo;free associate&rdquo; and allow the brain to work through the experience. Sets of eye movements will be alternated with brief reports about what you are experiencing. EMDR processing will continue until the past experience has been updated to an adaptive present perspective. With long standing issues, this process may take multiple sessions.</p>
+
+      <h3 style="font-size:17px; margin-top:20px;">Using what you&rsquo;ve learned</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:8px; opacity:0.85;">Once the disturbing experiences have been updated, you and your therapist will work together to integrate these new insights and perspectives into your daily life.</p>
+
+      <p style="font-size:13px; margin-top:20px; opacity:0.6; font-style:italic;">Provided by EMDR Consulting: <a href="https://www.emdrconsulting.com" style="color:inherit;">www.emdrconsulting.com</a></p>
+    </div>
+  </div>
+
+
+
+  <!-- EMDR FAQ list, then the organizations-recognizing-EMDR box below it
+       (back to stacked per Rochelle's follow-up "can you move the red box
+       below these questions again?" -- this had briefly been a side-by-
+       side flex row instead). The list now sits on its own maroon-striped
+       band (EMDR_FAQ_STRIPE_BG) per her "have just that section have a
+       background of the second photo" -- the qa() cards inside keep their
+       cream fill, only the band behind them changed. -->
+  <div class="container">
+    <div class="full-bleed" style="background:url(assets/img11.png) center/auto repeat; border-radius:24px; padding:64px 32px 40px;">
+      <!-- Heading centered between the top of this band and the top of
+           the first FAQ card: 64px from the band's top edge to the
+           heading (this div's own padding-top), and 64px from the
+           heading down to the first card. Note the h2's margin-bottom
+           and EMDR_FAQ_HTML's own 24px top margin are adjacent block
+           margins, so they COLLAPSE to their max rather than adding --
+           set margin-bottom to the full 64px directly rather than
+           expecting the two to stack. -->
+      <h2 style="text-align:center; color:#f3ecdd; font-size:34px; margin:0 0 64px;">FAQs About EMDR</h2>
+      <div style="margin-top:24px; display:flex; flex-direction:column; gap:16px;"><div style="background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:24px 28px;"><div style="padding:0px 0;  text-align:left;">
+      <h3 style="font-size:18px;">Is it necessary to tell my therapist all the details about my problems in order for them to be processed?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">No, it is not necessary to talk about all the details of your experiences for them to be processed.</p>
+    </div></div><div style="background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:24px 28px;"><div style="padding:0px 0;  text-align:left;">
+      <h3 style="font-size:18px;">Will I get emotional?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">Yes, you may. Emotions and sensations may come up during processing, although you will be prepared and your therapist will help you safely manage them. Once they are processed, they rarely come back!</p>
+    </div></div><div style="background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:24px 28px;"><div style="padding:0px 0;  text-align:left;">
+      <h3 style="font-size:18px;">Is EMDR like hypnosis?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">No. EMDR doesn&rsquo;t involve any trance or suggestion. You stay fully alert and aware the whole time, actively noticing and reporting what comes up between each set of eye movements.</p>
+    </div></div><div style="background:#f3ecdd; border:2px solid #4d050c; border-radius:20px; padding:24px 28px;"><div style="padding:0px 0;  text-align:left;">
+      <h3 style="font-size:18px;">Is EMDR a brief treatment?</h3>
+      <p style="font-size:15px; line-height:1.7; margin-top:10px; opacity:0.85;">EMDR, as with all treatment approaches, will help you accomplish your treatment goals. The length of time that it takes to reach your treatment goals is dependent upon the complexity of your problems. Frequently, EMDR is only one of several treatment approaches that will be used to help you reach your treatment goals.</p>
+    </div></div></div>
+      <p style="font-size:13px; margin-top:20px; opacity:0.75; font-style:italic; color:#f3ecdd;">&mdash;from EMDR Consulting <a href="https://www.emdrconsulting.com" style="color:inherit;">www.emdrconsulting.com</a></p>
+    </div>
+  </div>
+
+
+  <!-- Org-recognition section: rebuilt as a connected photo+panel layout
+       (see org_recognition_photo_section()) replacing the old standalone
+       narrow card, per Rochelle's mockup review. STOCK_FIT (the "What is
+       EMDR?" photo above) is a placeholder here -- she's finding a
+       different photo for this section. -->
+  <div class="container">
+    <div style="display:flex; gap:0; border-radius:15px; overflow:hidden; min-height:380px;" class="two-col full-bleed">
+      <div class="fit-photo-box" style="flex:1; min-width:280px; position:relative; overflow:hidden;">
+        <img src="assets/img12.jpg" alt="Two people connecting" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 0%;">
+      </div>
+      <div style="flex:1; min-width:280px; background:#92c1d1; padding:56px 48px; display:flex; flex-direction:column; justify-content:center; box-sizing:border-box;">
+        <p style="font-size:19px; line-height:1.3; margin:0 0 16px 0; font-weight:700; color:#000000;">The following organizations recognize EMDR therapy as an effective treatment:</p>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">American Psychiatric Association</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">American Psychological Association</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">International Society for Traumatic Stress Studies</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">National Alliance on Mental Illness</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">Substance Abuse and Mental Health Services Administration</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">U.K. National Institute for Health and Care Excellence</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">U.S. Department of Veterans Affairs/Department of Defense</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">The Cochrane Database of Systematic Reviews</span>
+        </div><div style="display:flex; gap:8px; align-items:flex-start;">
+          <span style="font-size:13px; line-height:1.2; opacity:0.75; flex:0 0 auto; color:#000000;">&#10035;</span>
+          <span style="font-size:15px; line-height:1.3; color:#000000;">The World Health Organization</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- "Still have a question?" -- relocated here (directly above the real
+       contact form, moved up from its old spot near the end of the page)
+       per Rochelle's request "get rid of the link here and just have
+       'still have a question' use the form below ... and then have the
+       form there, no need to link to the form." Its own "Book a Free
+       Consultation" button was also removed (one of the 3 named buttons/
+       links she asked to cut). This white section sits between two
+       colored full-bleed bands -- rather than two separate top/bottom
+       spacer divs (which had drifted to uneven 72px/40px, so the text
+       read as top-heavy instead of centered in the white gap), it's now
+       one flex-centered block with equal padding on both sides, so the
+       heading + paragraph sit dead-center (both vertically and
+       horizontally, per Rochelle's request) in the white space. -->
+  <div class="container" style="text-align:center; padding-top:72px; padding-bottom:72px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+    <h2 style="font-size:28px;">Still have a question?</h2>
+    <p style="font-size:15.5px; margin-top:10px; opacity:0.8;">Send a note using the form below, or book a free consult.</p>
+  </div>
+
+  <!-- 10. CONTACT FORM -- background is the brand photo (cropped to the
+       sofa/HP-mark half only, per Rochelle's request), no scrim. The
+       "Get in Touch" kicker was removed entirely per her follow-up
+       request, so the left column is now just the background photo with
+       no text over it. -->
+  <div id="contact" class="container">
+    <div style="background:url(assets/img13.png); background-size:cover; background-position:center; border-radius:15px; padding:64px; display:flex; gap:64px; align-items:flex-start;" class="two-col full-bleed">
+      <div style="flex:1; min-width:0;"></div>
+      <div style="flex:1; min-width:0;">
+        <form id="contact-form" action="https://formspree.io/f/mdeoaoab" method="POST" style="display:flex; flex-direction:column; gap:14px;">
+          <input name="name" type="text" required placeholder="Name" style="width:100%; box-sizing:border-box; height:42px; border:1px solid #4d050c; border-radius:999px; padding:0 20px; color:#000000; font-size:14px; font-family:'Mulish', sans-serif; background:#f3ecdd;">
+          <input name="email" type="email" required placeholder="Email" style="width:100%; box-sizing:border-box; height:42px; border:1px solid #4d050c; border-radius:999px; padding:0 20px; color:#000000; font-size:14px; font-family:'Mulish', sans-serif; background:#f3ecdd;">
+          <input id="phone-field" name="phone" type="tel" placeholder="Phone (optional)" style="width:100%; box-sizing:border-box; height:42px; border:1px solid #4d050c; border-radius:999px; padding:0 20px; color:#000000; font-size:14px; font-family:'Mulish', sans-serif; background:#f3ecdd;">
+          <input name="subject" type="text" placeholder="Subject" style="width:100%; box-sizing:border-box; height:42px; border:1px solid #4d050c; border-radius:999px; padding:0 20px; color:#000000; font-size:14px; font-family:'Mulish', sans-serif; background:#f3ecdd;">
+          <textarea name="message" required placeholder="What are you hoping to work on in therapy?" rows="4" style="width:100%; box-sizing:border-box; border:1px solid #4d050c; border-radius:24px; padding:14px 20px; color:#000000; font-size:14px; font-family:'Mulish', sans-serif; background:#f3ecdd; resize:vertical;"></textarea>
+          <input type="hidden" name="_subject" value="New inquiry from hallieparker.com">
+          <input type="text" name="_gotcha" style="position:absolute; left:-9999px;" tabindex="-1" autocomplete="off">
+          <button type="submit" style="width:100%; height:42px; border:1px solid #4d050c; background:#92c1d1; color:#000000; border-radius:999px; cursor:pointer; font-family:'Mulish', sans-serif; font-size:14px;">Submit</button>
+          <p id="cf-status" style="text-align:center; font-size:13px; margin-top:2px; color:#f3ecdd;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confidentiality notice is a plain white-background section --
+       restored its top/bottom spacer (below the colored contact-form
+       band, and before the footer). -->
+  <div style="height:24px;"></div>
+
+  <!-- Confidentiality notice -- added below the contact form per Rochelle's
+       request, styled with the site's own font/colors (not the reference
+       screenshot's sage-green look). Shortened to a single sentence so it
+       reads as ONE line instead of wrapping to two, per her follow-up. -->
+  <div class="container" style="max-width:820px;">
+    <p style="font-size:13px; line-height:1.6; text-align:center; opacity:0.75; font-family:'Mulish', sans-serif; color:#000000;">
+      <strong>Confidentiality notice:</strong> this form isn&rsquo;t a secure channel, so please avoid sensitive details.
+    </p>
+  </div>
+
+  <div style="height:80px;"></div>
+
+  <div style="width:100%; background:#f3ecdd; padding:20px 0 0; overflow:hidden;">
+      <div class="container footer-bottom-grid" style="display:flex; flex-direction:column; align-items:center; gap:20px; padding:8px 0 32px; text-align:center;">
+        <img src="assets/img14.png" alt="Hallie Parker" style="height:140px; width:auto; display:block;">
+        <p style="font-size:13px; opacity:0.7; margin:0;">&copy; 2026 Hallie Parker, LCSW | All Rights Reserved</p>
+      </div>
+    </div>
+
+</div>
+<script>
+document.getElementById('contact-form') && document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const status = document.getElementById('cf-status');
+  fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+    .then(r => { status.textContent = r.ok ? 'Thanks - your message was sent!' : 'Something went wrong, please try again.'; if(r.ok) form.reset(); })
+    .catch(() => { status.textContent = 'Something went wrong, please try again.'; });
+});
+</script>
+</body>
+</html>
